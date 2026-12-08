@@ -1,0 +1,61 @@
+/* ============================================================
+   motion.css — lapisan motion global (dipakai bersama js/motion.js)
+   Aman ditambahkan ke halaman mana pun: tidak mengubah layout,
+   hanya opacity/transform, dan mati total saat
+   prefers-reduced-motion aktif.
+   ============================================================ */
+
+:root {
+  --mo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mo-accent: var(--y, #1287c1);
+}
+
+/* ---------- 1. Fade-in halaman saat dibuka ---------- */
+@keyframes mo-page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+body {
+  animation: mo-page-in 0.45s var(--mo-ease) both;
+}
+
+/* ---------- 2. Fade-out saat pindah ke halaman lain ---------- */
+html.mo-leaving body {
+  opacity: 0;
+  transition: opacity 0.22s ease-in;
+}
+
+/* ---------- 3. Scroll reveal otomatis ----------
+   Elemen di bawah layar diberi .mo-hide oleh motion.js,
+   lalu dianimasikan masuk (Web Animations API) saat terlihat. */
+.mo-hide {
+  opacity: 0;
+}
+
+/* ---------- 4. Progress bar baca di atas layar ---------- */
+.mo-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--mo-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 1001;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- 5. Hormati preferensi kurangi gerakan ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  html.mo-leaving body { opacity: 1; transition: none; }
+  .mo-hide { opacity: 1; }
+}
+
+/* ---------- 6. Cetak: semua konten tampil ---------- */
+@media print {
+  .mo-hide { opacity: 1 !important; }
+  .mo-progress { display: none; }
+}

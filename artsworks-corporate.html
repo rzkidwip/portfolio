@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/style-premium.css" />
+  <link rel="stylesheet" href="css/motion.css" />
   <style>
     /* HERO */
     .dt-hero { background:linear-gradient(135deg,#1e3a5f 0%,#142849 45%,#0a1628 100%); padding:100px 0 64px; position:relative; overflow:hidden; }
@@ -191,6 +192,7 @@
 
   <script>(function(){var cols=document.querySelectorAll('.fn-col');if(!('IntersectionObserver' in window)){cols.forEach(function(c){c.classList.add('fn-visible');});return;}var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var delay=parseInt(e.target.dataset.fnDelay)||0;setTimeout(function(){e.target.classList.add('fn-visible');},delay);obs.unobserve(e.target);}});},{threshold:0.1});cols.forEach(function(c,i){c.dataset.fnDelay=i*100;obs.observe(c);});})();</script>
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
   <script>
     var obs = new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.08});
     document.querySelectorAll('.aw-reveal').forEach(function(el){obs.observe(el);});
