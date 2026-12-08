@@ -188,3 +188,64 @@
     });
   })();
 })();
+
+/* ============================================================
+   Micro-interaction mouse (desktop saja): tombol magnetic,
+   kartu tilt + spotlight, dan kursor lingkaran.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var BTN = 'a[class*="btn"], button[class*="btn"], .btn, .btn-hello';
+  var CARD = '.ls-card, .cs-card, .cat-card, .ctk-card, .wid-card, .writing-card, .video-card, ' +
+             '.rv-card, .rv-tl-card, .rv-tool-card, .rv-achieve-card, .ab-ach-card, .cs-stat-card, ' +
+             '.db-feat-card, .follow-card, .cl-brand-card, .yt-embed-card, .ls-stat, .mhero-stat';
+
+  document.querySelectorAll(BTN).forEach(function (el) {
+    el.classList.add('mx-btn');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+      el.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.25).toFixed(1) + 'px');
+    });
+    el.addEventListener('pointerleave', function () {
+      el.style.setProperty('--mx', '0px');
+      el.style.setProperty('--my', '0px');
+    });
+  });
+
+  document.querySelectorAll(CARD).forEach(function (el) {
+    el.classList.add('mx-card');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--sx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--sy', (py * 100).toFixed(1) + '%');
+      el.style.setProperty('--ry', ((px - 0.5) * 5).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((0.5 - py) * 5).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', function () {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  var c = document.createElement('div');
+  c.className = 'mx-cursor';
+  document.body.appendChild(c);
+  var tx = -100, ty = -100, x = tx, y = ty;
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; c.classList.add('on'); }, { passive: true });
+  document.addEventListener('pointerleave', function () { c.classList.remove('on'); });
+  window.addEventListener('pointerdown', function () { c.classList.add('down'); });
+  window.addEventListener('pointerup', function () { c.classList.remove('down'); });
+  document.addEventListener('pointerover', function (e) {
+    c.classList.toggle('hover', !!e.target.closest('a, button, .mx-card, [role="button"], .gc-img-wrap'));
+  });
+  (function loop() {
+    x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+    c.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    requestAnimationFrame(loop);
+  })();
+})();

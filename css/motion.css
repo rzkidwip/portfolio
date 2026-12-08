@@ -59,3 +59,69 @@ html.mo-leaving body {
   .mo-hide { opacity: 1 !important; }
   .mo-progress { display: none; }
 }
+
+/* ============================================================
+   7. Micro-interaction mouse (desktop): tombol magnetic, kartu tilt
+      + spotlight, underline nav, zoom galeri, ikon sosial, kursor.
+      Kelas .mx-btn / .mx-card ditambahkan oleh motion.js.
+   ============================================================ */
+:root { --mx-spring: cubic-bezier(.34,1.56,.64,1); }
+
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--mo-accent); border-radius: 2px;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .35s var(--mo-ease);
+}
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+
+.mx-btn.mx-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform .35s var(--mx-spring), box-shadow .3s ease, background-color .3s ease, color .3s ease;
+}
+.mx-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.mx-btn:hover::before { transform: translateX(120%); transition: transform .7s var(--mo-ease); }
+.mx-btn.mx-btn:active { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(.96); transition-duration: .1s; }
+
+.mx-card.mx-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform .45s var(--mo-ease), box-shadow .45s var(--mo-ease), border-color .3s ease, opacity .65s ease;
+}
+.mx-card.mx-card:hover { --ty: -6px; box-shadow: 0 18px 40px rgba(18,135,193,.14), 0 4px 12px rgba(0,0,0,.05); }
+.mx-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), rgba(18,135,193,.10), transparent 60%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.mx-card:hover::after { opacity: 1; }
+
+.gc-img-wrap img { transition: transform .9s var(--mo-ease); }
+.gc-img-wrap:hover img { transform: scale(1.06); }
+
+.mhero-social-icon, .fn-social a { transition: transform .35s var(--mx-spring); }
+.mhero-social-icon:hover, .fn-social a:hover { transform: translateY(-3px) rotate(-6deg); }
+
+.mx-cursor {
+  position: fixed; top: 0; left: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--mo-accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999; opacity: 0;
+  transition: width .3s var(--mo-ease), height .3s var(--mo-ease), margin .3s var(--mo-ease),
+              background-color .3s ease, opacity .3s ease, border-color .3s ease;
+}
+.mx-cursor.on { opacity: .7; }
+.mx-cursor.hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(18,135,193,.08); border-color: transparent; }
+.mx-cursor.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+
+@media (hover: none), (pointer: coarse) { .mx-cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mx-card.mx-card, .mx-btn.mx-btn { transform: none; }
+  .mx-btn::before, .mx-card::after, .mx-cursor { display: none; }
+  .gc-img-wrap:hover img { transform: none; }
+}
