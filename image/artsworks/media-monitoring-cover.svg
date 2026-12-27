@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Ilustrasi dashboard media monitoring (tanpa data asli) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1628"/>
+      <stop offset="1" stop-color="#0d4a73"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38c6f5" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#38c6f5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1130" cy="110" r="190" fill="#1287c1" opacity=".12"/>
+  <circle cx="140" cy="660" r="160" fill="#38c6f5" opacity=".08"/>
+
+  <!-- window -->
+  <g filter="url(#sh)">
+    <rect x="150" y="90" width="980" height="560" rx="22" fill="#0f2238"/>
+  </g>
+  <rect x="150" y="90" width="980" height="56" rx="22" fill="#132c47"/>
+  <rect x="150" y="124" width="980" height="22" fill="#132c47"/>
+  <circle cx="186" cy="118" r="7" fill="#ff5f57"/>
+  <circle cx="210" cy="118" r="7" fill="#febc2e"/>
+  <circle cx="234" cy="118" r="7" fill="#28c840"/>
+  <rect x="270" y="108" width="260" height="20" rx="10" fill="#1c3a5c"/>
+  <text x="290" y="123" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="600" fill="#8fb6d4">Media Monitoring Dashboard</text>
+  <rect x="980" y="108" width="120" height="20" rx="10" fill="#1287c1" opacity=".35"/>
+  <text x="1006" y="123" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="700" fill="#cfeaf8" letter-spacing="1">LIVE</text>
+
+  <!-- mentions trend -->
+  <rect x="180" y="172" width="600" height="250" rx="16" fill="#132c47"/>
+  <text x="204" y="204" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6f3fb">Media Mentions</text>
+  <g stroke="#1f4265" stroke-width="1">
+    <line x1="204" y1="250" x2="756" y2="250"/>
+    <line x1="204" y1="300" x2="756" y2="300"/>
+    <line x1="204" y1="350" x2="756" y2="350"/>
+    <line x1="204" y1="398" x2="756" y2="398"/>
+  </g>
+  <path d="M204 360 C 250 340, 280 300, 330 310 S 410 360, 460 320 S 540 240, 590 260 S 680 300, 756 230 L756 398 L204 398 Z" fill="url(#area)"/>
+  <path d="M204 360 C 250 340, 280 300, 330 310 S 410 360, 460 320 S 540 240, 590 260 S 680 300, 756 230" fill="none" stroke="#38c6f5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="590" cy="260" r="8" fill="#0f2238" stroke="#38c6f5" stroke-width="4"/>
+
+  <!-- sentiment donut -->
+  <rect x="804" y="172" width="296" height="250" rx="16" fill="#132c47"/>
+  <text x="828" y="204" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6f3fb">Sentiment</text>
+  <g transform="translate(952 312) rotate(-90)" fill="none" stroke-width="26">
+    <circle r="70" stroke="#1f4265"/>
+    <circle r="70" stroke="#22c55e" stroke-dasharray="242 440"/>
+    <circle r="70" stroke="#94a3b8" stroke-dasharray="110 440" stroke-dashoffset="-246"/>
+    <circle r="70" stroke="#f43f5e" stroke-dasharray="80 440" stroke-dashoffset="-360"/>
+  </g>
+  <circle cx="952" cy="312" r="40" fill="#132c47"/>
+
+  <!-- share of voice -->
+  <rect x="180" y="446" width="440" height="176" rx="16" fill="#132c47"/>
+  <text x="204" y="478" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6f3fb">Share of Voice</text>
+  <rect x="204" y="500" width="392" height="14" rx="7" fill="#1f4265"/>
+  <rect x="204" y="500" width="290" height="14" rx="7" fill="#1287c1"/>
+  <rect x="204" y="536" width="392" height="14" rx="7" fill="#1f4265"/>
+  <rect x="204" y="536" width="200" height="14" rx="7" fill="#38c6f5"/>
+  <rect x="204" y="572" width="392" height="14" rx="7" fill="#1f4265"/>
+  <rect x="204" y="572" width="130" height="14" rx="7" fill="#7dd3fc"/>
+
+  <!-- top issues / coverage list -->
+  <rect x="644" y="446" width="456" height="176" rx="16" fill="#132c47"/>
+  <text x="668" y="478" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6f3fb">Top Issues &amp; Coverage</text>
+  <g>
+    <circle cx="676" cy="512" r="6" fill="#22c55e"/>
+    <rect x="694" y="505" width="250" height="12" rx="6" fill="#28507a"/>
+    <rect x="1000" y="505" width="76" height="12" rx="6" fill="#1f4265"/>
+    <circle cx="676" cy="548" r="6" fill="#94a3b8"/>
+    <rect x="694" y="541" width="300" height="12" rx="6" fill="#28507a"/>
+    <rect x="1000" y="541" width="76" height="12" rx="6" fill="#1f4265"/>
+    <circle cx="676" cy="584" r="6" fill="#f43f5e"/>
+    <rect x="694" y="577" width="210" height="12" rx="6" fill="#28507a"/>
+    <rect x="1000" y="577" width="76" height="12" rx="6" fill="#1f4265"/>
+  </g>
+</svg>

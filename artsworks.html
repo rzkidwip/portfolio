@@ -177,6 +177,8 @@
     .cl-design    { background: #7c3aed; }
     .cl-corp      { background: #1e3a5f; }
     .cl-webdesign { background: #4338ca; }
+    .cl-msg       { background: #0e7c86; }
+    .cl-media     { background: #0d4a73; }
 
     /* COPYWRITING COVER — real article cover photo with orange brand tint */
     .cat-cover-copy {
@@ -753,11 +755,11 @@
     <div class="aw-hero-inner">
       <p class="aw-hero-eyebrow">PORTFOLIO</p>
       <h1 class="aw-hero-title">Things I've Created</h1>
-      <p class="aw-hero-subtitle">Strategic communication work across social media, video, copywriting, and design — delivered for 6 companies.</p>
+      <p class="aw-hero-subtitle">Strategic communication work across social media, video, copywriting, and design — delivered for 7 companies.</p>
       <div class="aw-hero-stats">
         <span class="aw-hero-stat"><span class="cnt" id="cnt-cats">7</span> Categories</span>
-        <span class="aw-hero-stat"><span class="cnt" id="cnt-works">25</span>+ Works</span>
-        <span class="aw-hero-stat"><span class="cnt" id="cnt-companies">6</span> Companies</span>
+        <span class="aw-hero-stat"><span class="cnt" id="cnt-works">30</span>+ Works</span>
+        <span class="aw-hero-stat"><span class="cnt" id="cnt-companies">7</span> Companies</span>
       </div>
     </div>
   </header>
@@ -782,6 +784,52 @@
       <!-- CATEGORY CARDS -->
       <div class="cat-section">
         <div class="cat-grid" id="cat-grid">
+
+          <!-- Card 0: Merauke Sugar Group -->
+          <article class="cat-card" data-cats="corporate-comm social-media video">
+            <div class="cat-cover">
+              <img src="image/artsworks/msg/cover-msg.jpg" alt="Merauke Sugar Group Corporate Communication" loading="lazy" />
+              <div class="cat-cover-overlay"></div>
+              <span class="cat-label cl-msg">Corporate Comm</span>
+            </div>
+            <div class="cat-body">
+              <h2 class="cat-title">Corporate Publications &amp; CSR Campaign</h2>
+              <p class="cat-desc">Corporate social media publications for Merauke Sugar Group — industry summit, CSR programs, scholarship, talent roadshow, and Asian Games 2026 support video.</p>
+              <div class="cat-stats">Merauke Sugar Group · 4 Carousels · 1 Video</div>
+              <div class="cat-tags">
+                <span class="cat-tag">Corporate Publication</span>
+                <span class="cat-tag">CSR Communication</span>
+                <span class="cat-tag">Visual Design</span>
+                <span class="cat-tag">Video</span>
+              </div>
+              <div class="cat-footer">
+                <a href="artsworks-msg.html" class="cat-btn">View Works →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 0b: Media Monitoring -->
+          <article class="cat-card" data-cats="corporate-comm">
+            <div class="cat-cover">
+              <img src="image/artsworks/media-monitoring-cover.svg" alt="Media Monitoring Dashboard Illustration" loading="lazy" />
+              <div class="cat-cover-overlay"></div>
+              <span class="cat-label cl-media">Media Monitoring</span>
+            </div>
+            <div class="cat-body">
+              <h2 class="cat-title">Media Monitoring &amp; Reputation Analysis</h2>
+              <p class="cat-desc">Tracking media coverage and public conversation using Isentia (Pulsar) — analyzing sentiment, key issues, and share of voice into reports that support reputation management and decision-making.</p>
+              <div class="cat-stats">Isentia · Pulsar · Confidential Reports</div>
+              <div class="cat-tags">
+                <span class="cat-tag">Media Monitoring</span>
+                <span class="cat-tag">Sentiment Analysis</span>
+                <span class="cat-tag">Reputation Management</span>
+                <span class="cat-tag">Isentia</span>
+              </div>
+              <div class="cat-footer">
+                <a href="mailto:rdpangestu8@gmail.com?subject=Request%20Sample%20-%20Media%20Monitoring&amp;body=Hi%20Rizki%2C%20I%27d%20like%20to%20request%20a%20sample%20of%20your%20media%20monitoring%20work." class="cat-btn">Request Sample →</a>
+              </div>
+            </div>
+          </article>
 
           <!-- Card 1: Social Media -->
           <article class="cat-card" data-cats="social-media">
@@ -1366,8 +1414,8 @@
         if (e.isIntersecting && !counted) {
           counted = true;
           animCount(document.getElementById('cnt-cats'), 7);
-          animCount(document.getElementById('cnt-works'), 25);
-          animCount(document.getElementById('cnt-companies'), 6);
+          animCount(document.getElementById('cnt-works'), 30);
+          animCount(document.getElementById('cnt-companies'), 7);
         }
       });
     }, { threshold: 0.5 });
