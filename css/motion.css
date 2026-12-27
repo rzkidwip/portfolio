@@ -125,3 +125,56 @@ html.mo-leaving body {
   .mx-btn::before, .mx-card::after, .mx-cursor { display: none; }
   .gc-img-wrap:hover img { transform: none; }
 }
+
+/* ============================================================
+   8. Efek gambar bergerak. Semua aktif hanya lewat class yang
+      ditambahkan motion.js, jadi gambar tetap tampil normal
+      jika JS gagal dimuat atau prefers-reduced-motion aktif.
+   ============================================================ */
+
+/* 8a. Foto hero bernapas + geser mengikuti mouse */
+@keyframes mo-breathe {
+  from { scale: 1; }
+  to   { scale: 1.035; }
+}
+.mo-breathe {
+  transform-origin: 50% 100%;
+  animation: mo-breathe 5s ease-in-out infinite alternate;
+  transition: translate .6s var(--mo-ease);
+}
+
+/* 8b. Tirai gambar */
+.mo-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(120deg, #0A1628, #1287c1);
+  translate: 0 0;
+  transition: translate .9s cubic-bezier(.76,0,.24,1);
+}
+.cat-cover.mo-curtain::after { transition-delay: .35s; }
+.gc-img-wrap.mo-curtain:nth-child(2)::after { transition-delay: .12s; }
+.gc-img-wrap.mo-curtain:nth-child(3)::after { transition-delay: .24s; }
+.gc-img-wrap.mo-curtain:nth-child(4)::after { transition-delay: .36s; }
+.mo-curtain.mo-open::after { translate: 101% 0; }
+
+/* 8c. Parallax gambar kartu */
+.mo-parallax img { scale: 1.1; will-change: translate; }
+
+/* 8d. Teks hero memudar saat scroll */
+.mo-hero-fade { will-change: translate, opacity; }
+
+/* 8e. Garis judul tergambar dari kiri */
+.mo-line::after {
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale .8s var(--mo-ease) .25s;
+}
+.mo-line.mo-line-in::after { scale: 1 1; }
+
+@media print {
+  .mo-curtain::after { display: none !important; }
+  .mo-line::after { scale: 1 1 !important; transition: none !important; }
+}

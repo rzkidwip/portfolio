@@ -249,3 +249,205 @@
     requestAnimationFrame(loop);
   })();
 })();
+
+/* ============================================================
+   Efek gambar bergerak: galeri berjalan sendiri, foto hero hidup,
+   tirai gambar, parallax kartu, teks hero memudar, garis judul.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* Pengaturan: ubah true/false untuk menyalakan/mematikan tiap efek */
+  var SETTINGS = {
+    galeriJalan: true,     // 1. galeri Gallery Corner bergeser sendiri
+    kecepatanGaleri: 40,   //    kecepatan galeri dalam piksel per detik
+    fotoHero: true,        // 2. foto hero "bernapas" + bergeser mengikuti mouse
+    tiraiGambar: true,     // 3. panel gradient membuka gambar saat terlihat
+    parallaxKartu: true,   // 4. gambar kartu bergeser pelan saat scroll
+    teksHeroPudar: true,   // 5. teks hero turun dan memudar saat scroll
+    garisJudul: true       // 6. garis di bawah judul tergambar dari kiri
+  };
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
+
+  /* ---------- 1. Galeri berjalan sendiri ---------- */
+  if (SETTINGS.galeriJalan) {
+    var galleries = [];
+
+    document.querySelectorAll('.gc-carousel').forEach(function (el) {
+      var g = { el: el, pos: el.scrollLeft, dir: 1, visible: false,
+                hover: false, focus: false, pauseUntil: 0, auto: false };
+      galleries.push(g);
+
+      el.addEventListener('mouseenter', function () { g.hover = true; });
+      el.addEventListener('mouseleave', function () { g.hover = false; });
+      el.addEventListener('focusin', function () { g.focus = true; });
+      el.addEventListener('focusout', function (e) {
+        g.focus = !!(e.relatedTarget && el.contains(e.relatedTarget));
+      });
+      ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(function (type) {
+        el.addEventListener(type, function () { g.pauseUntil = performance.now() + 2500; }, { passive: true });
+      });
+    });
+
+    var running = false, last = 0;
+
+    function setAuto(g, on) {
+      if (g.auto === on) return;
+      g.auto = on;
+      // x mandatory membuat gerakan tersendat, jadi dimatikan selama berjalan sendiri
+      g.el.style.scrollSnapType = on ? 'none' : '';
+    }
+
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      var anyVisible = false;
+
+      galleries.forEach(function (g) {
+        if (!g.visible) { setAuto(g, false); return; }
+        anyVisible = true;
+        var el = g.el;
+        var max = el.scrollWidth - el.clientWidth;
+        var active = max > 0 && !g.hover && !g.focus &&
+                     now >= g.pauseUntil && !el.classList.contains('dragging');
+        if (!active) { setAuto(g, false); g.pos = el.scrollLeft; return; }
+
+        setAuto(g, true);
+        // Ikuti posisi asli jika digeser manual (drag, scrollbar)
+        if (Math.abs(g.pos - el.scrollLeft) > 2) g.pos = el.scrollLeft;
+        g.pos += g.dir * SETTINGS.kecepatanGaleri * dt;
+        if (g.pos >= max) { g.pos = max; g.dir = -1; }
+        else if (g.pos <= 0) { g.pos = 0; g.dir = 1; }
+        el.scrollLeft = g.pos;
+      });
+
+      if (anyVisible) requestAnimationFrame(tick);
+      else running = false;
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(tick);
+    }
+
+    var galleryIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        galleries.forEach(function (g) {
+          if (g.el === entry.target) g.visible = entry.isIntersecting;
+        });
+      });
+      start();
+    }, { threshold: 0.2 });
+    galleries.forEach(function (g) { galleryIO.observe(g.el); });
+  }
+
+  /* ---------- 2. Foto hero hidup ---------- */
+  var heroPhoto = document.querySelector('.mhero-photo-abs');
+  if (SETTINGS.fotoHero && heroPhoto) {
+    heroPhoto.classList.add('mo-breathe');
+    var hero = heroPhoto.closest('.mhero');
+    if (hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var rel = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
+        heroPhoto.style.translate = (-rel * 28).toFixed(1) + 'px 0';  // maks 14px
+      });
+      hero.addEventListener('pointerleave', function () {
+        heroPhoto.style.translate = '0px 0';
+      });
+    }
+  }
+
+  /* ---------- 3. Tirai gambar ---------- */
+  if (SETTINGS.tiraiGambar) {
+    var curtains = document.querySelectorAll('.cat-cover, .gc-img-wrap');
+    if (curtains.length) {
+      var curtainIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('mo-open');
+          curtainIO.unobserve(entry.target);
+        });
+      }, { threshold: 0.25 });
+      curtains.forEach(function (el) {
+        el.classList.add('mo-curtain');
+        curtainIO.observe(el);
+      });
+      window.addEventListener('beforeprint', function () {
+        curtains.forEach(function (el) { el.classList.add('mo-open'); });
+      });
+    }
+  }
+
+  /* ---------- 6. Garis judul ---------- */
+  if (SETTINGS.garisJudul) {
+    var headings = document.querySelectorAll('.section-heading');
+    if (headings.length) {
+      var lineIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('mo-line-in');
+          lineIO.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      headings.forEach(function (el) {
+        el.classList.add('mo-line');
+        lineIO.observe(el);
+      });
+    }
+  }
+
+  /* ---------- 4 & 5. Efek scroll (satu listener, dibatasi rAF) ---------- */
+  var covers = SETTINGS.parallaxKartu ? document.querySelectorAll('.cat-cover') : [];
+  var heroLeft = SETTINGS.teksHeroPudar ? document.querySelector('.mhero-left') : null;
+
+  covers.forEach(function (el) {
+    if (el.querySelector('img')) el.classList.add('mo-parallax');
+  });
+  if (heroLeft) heroLeft.classList.add('mo-hero-fade');
+
+  if (covers.length || heroLeft) {
+    var ticking = false, lastFade = -1;
+
+    function onFrame() {
+      ticking = false;
+      var vh = window.innerHeight;
+
+      // 4. Parallax: maksimal ±4.5% supaya tepi gambar (scale 1.1) tidak terlihat
+      covers.forEach(function (el) {
+        var img = el.querySelector('img');
+        if (!img) return;
+        var r = el.getBoundingClientRect();
+        if (r.height === 0 || r.bottom < 0 || r.top > vh) return;
+        var p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+        img.style.translate = '0 ' + (-p * 4.5).toFixed(2) + '%';
+      });
+
+      // 5. Teks hero: turun sampai 90px dan memudar ke 0.1 dalam satu layar
+      if (heroLeft) {
+        var f = clamp(window.scrollY / vh, 0, 1);
+        if (f !== lastFade) {
+          lastFade = f;
+          heroLeft.style.translate = '0 ' + (f * 90).toFixed(1) + 'px';
+          heroLeft.style.opacity = (1 - f * 0.9).toFixed(3);
+        }
+      }
+    }
+
+    function requestFrame() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onFrame);
+      }
+    }
+    window.addEventListener('scroll', requestFrame, { passive: true });
+    window.addEventListener('resize', requestFrame, { passive: true });
+    onFrame();
+  }
+})();
